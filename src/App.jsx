@@ -1,16 +1,27 @@
 import { useState } from "react";
 import Background from "./components/Background.jsx";
+import Gate from "./components/Gate.jsx";
 import Intro from "./components/Intro.jsx";
 import Profile from "./components/Profile.jsx";
 import Browse from "./components/Browse.jsx";
 import Player from "./components/Player.jsx";
 import Slideshow from "./components/Slideshow.jsx";
 
+const KEY = "memflix-unlocked";
+const wasUnlocked = () => {
+  try { return sessionStorage.getItem(KEY) === "1"; } catch { return false; }
+};
+
 export default function App() {
-  const [stage, setStage] = useState("intro"); // intro -> profile -> browse
+  const [stage, setStage] = useState(wasUnlocked() ? "intro" : "gate"); // gate -> intro -> profile -> browse
   const [playing, setPlaying] = useState(null);
   const [show, setShow] = useState(false);
   const [list, setList] = useState([]);
+
+  const unlock = () => {
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
+    setStage("intro");
+  };
 
   const toggle = (id) =>
     setList((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
@@ -25,6 +36,7 @@ export default function App() {
   return (
     <>
       <Background />
+      {stage === "gate" && <Gate onUnlock={unlock} />}
       {stage === "intro" && <Intro onDone={() => setStage("profile")} />}
       {stage === "profile" && <Profile onPick={() => setStage("browse")} />}
       {stage === "browse" && (
@@ -36,7 +48,6 @@ export default function App() {
           saved={list.includes(playing.id)}
           onToggle={() => toggle(playing.id)}
           onClose={() => setPlaying(null)}
-          onChange={setPlaying}
         />
       )}
       {show && <Slideshow onClose={() => setShow(false)} />}
