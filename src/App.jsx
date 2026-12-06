@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { rows } from "./data.js";
 import Background from "./components/Background.jsx";
 import Gate from "./components/Gate.jsx";
 import Intro from "./components/Intro.jsx";
@@ -11,6 +12,7 @@ const KEY = "memflix-unlocked";
 const wasUnlocked = () => {
   try { return sessionStorage.getItem(KEY) === "1"; } catch { return false; }
 };
+const all = rows.flatMap((r) => r.items); // photos first, then videos
 
 export default function App() {
   const [stage, setStage] = useState(wasUnlocked() ? "intro" : "gate"); // gate -> intro -> profile -> browse
@@ -38,6 +40,9 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const idx = playing ? all.findIndex((x) => x.id === playing.id) : -1;
+  const go = (step) => setPlaying(all[(idx + step + all.length) % all.length]);
+
   return (
     <>
       <Background />
@@ -50,9 +55,13 @@ export default function App() {
       {playing && (
         <Player
           item={playing}
+          index={idx}
+          total={all.length}
           saved={list.includes(playing.id)}
           onToggle={() => toggle(playing.id)}
           onClose={() => setPlaying(null)}
+          onPrev={() => go(-1)}
+          onNext={() => go(1)}
         />
       )}
       {show && <Slideshow onClose={() => setShow(false)} />}
