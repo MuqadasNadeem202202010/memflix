@@ -1,19 +1,51 @@
 # Memflix 🎬
 
-## Local run
+A Netflix-style memory website, built as a gift for my best friends. 💕
+
+## Features
+
+- Netflix-style intro, profile screen and browse page
+- Photo and video memories with heartfelt captions
+- Slideshow mode with background music and smooth transitions
+- "My List" to save favourite memories
+- Floating 3D hearts background
+- Fully responsive (phone, tablet and desktop)
+
+## Tech stack
+
+React + Vite, plain CSS
+
+## Run locally
+
+```bash
 npm install
 npm run dev
+```
 
-## Photos
-`public/photos/` mein ye naam se images daalo: avatar.jpg, hero.jpg, m1.jpg ... m7.jpg
-Text/naam `src/data.js` mein change karo.
+Then open http://localhost:5173
 
-## GitHub + Vercel
-git init
-git add .
-git commit -m "memflix"
-git branch -M main
-git remote add origin https://github.com/MuqadasNadeem202202010/memflix.git
-git push -u origin main
+## Add your own media
 
-Phir vercel.com -> Add New Project -> repo import -> Framework: Vite -> Deploy.
+Personal photos, videos and music are not stored in this repository. Create these folders and files yourself:
+
+```
+public/
+├── photos/
+│   ├── cover.jpeg      (cover and profile picture)
+│   ├── p1.jpeg ... p7.jpeg
+│   └── v1.mp4 ... v7.mp4
+└── music/
+    └── song.mp3        (use royalty-free music)
+```
+
+## Customize
+
+Edit `src/data.js` to change the name, titles and captions.
+
+## Deploy
+
+Deployed on Vercel. Because personal media is not in the repository, deploy from the local project folder:
+
+```bash
+npm i -g vercel
+vercel --prod
