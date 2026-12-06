@@ -5,7 +5,7 @@ import Intro from "./components/Intro.jsx";
 import Profile from "./components/Profile.jsx";
 import Browse from "./components/Browse.jsx";
 import Player from "./components/Player.jsx";
-import Slideshow from "./components/Slideshow.jsx";
+import Slideshow, { startMusic } from "./components/Slideshow.jsx";
 
 const KEY = "memflix-unlocked";
 const wasUnlocked = () => {
@@ -26,6 +26,11 @@ export default function App() {
   const toggle = (id) =>
     setList((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
 
+  const openSlideshow = () => {
+    startMusic(); // starts inside the click, so the browser allows it
+    setShow(true);
+  };
+
   const restart = () => {
     setPlaying(null);
     setShow(false);
@@ -40,7 +45,7 @@ export default function App() {
       {stage === "intro" && <Intro onDone={() => setStage("profile")} />}
       {stage === "profile" && <Profile onPick={() => setStage("browse")} />}
       {stage === "browse" && (
-        <Browse onPlay={setPlaying} list={list} onRestart={restart} onSlideshow={() => setShow(true)} />
+        <Browse onPlay={setPlaying} list={list} onRestart={restart} onSlideshow={openSlideshow} />
       )}
       {playing && (
         <Player
